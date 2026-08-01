@@ -1,0 +1,5 @@
+url,is_phishing
+https://google.com,0
+http://login-secure-update-account.com,1
+https://github.com,0
+http://free-iphone-winner-click-here.net,1

@@ -1,0 +1,31 @@
+{
+  "name": "my-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp AI Cybersecurity & Anti-Phishing Bot powered by ONNX Runtime, Machine Learning, and Ollama Qwen AI.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test_inference.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-bot",
+    "phishing-detection",
+    "cybersecurity",
+    "onnx",
+    "machine-learning",
+    "ollama",
+    "qwen",
+    "scam-detector"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "onnxruntime-node": "^1.25.1",
+    "qrcode-terminal": "^0.12.0",
+    "socket.io": "^4.8.3",
+    "whatsapp-web.js": "^1.34.7"
+  }
+}

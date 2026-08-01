@@ -1,0 +1,6 @@
+scikit-learn
+pandas
+numpy
+onnxruntime
+skl2onnx
+datasets

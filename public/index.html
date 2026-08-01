@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Bot Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- QRCode.js for client-side rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Xterm.js for Professional Terminal -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="glass-panel header">
+            <div class="header-content">
+                <h1>AntiPhish <span>Bot</span></h1>
+                <div class="status-badge" id="status-badge">
+                    <span class="pulse-dot"></span>
+                    <span id="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Panel -->
+            <div class="glass-panel panel panel-left">
+                <h2>Connection</h2>
+                <div class="qr-container" id="qr-container">
+                    <p class="subtitle">Scan to authenticate</p>
+                    <div id="qrcode"></div>
+                    <div class="qr-overlay" id="qr-overlay">
+                        <span class="success-icon">✓</span>
+                    </div>
+                </div>
+                <div class="bot-info" id="bot-info" style="display: none;">
+                    <div class="profile-avatar">🤖</div>
+                    <h3>Bot is Ready</h3>
+                    <p>Monitoring links and protecting your groups.</p>
+                </div>
+            </div>
+
+            <!-- Center Panel (Logs) -->
+            <div class="glass-panel panel panel-center">
+                <h2>Live Activity Feed</h2>
+                <div class="log-container" id="log-container">
+                    <!-- Logs will be injected here -->
+                    <div class="log-entry system">
+                        <span class="log-time">Now</span>
+                        <span class="log-msg">Dashboard initialized. Waiting for events...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel (Stats) -->
+            <div class="glass-panel panel panel-right">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon message-icon">💬</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Messages Processed</span>
+                            <span class="stat-value" id="stat-msgs">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon safe-icon">✅</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Safe Links</span>
+                            <span class="stat-value" id="stat-safe">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-icon phishing-icon">🚨</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Phishing Blocked</span>
+                            <span class="stat-value" id="stat-phishing">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card danger" style="border-color: rgba(245, 158, 11, 0.3); background: linear-gradient(145deg, rgba(245, 158, 11, 0.1) 0%, rgba(255,255,255,0.03) 100%);">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2);">⚠️</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Suspicious Texts</span>
+                            <span class="stat-value" id="stat-suspicious">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card danger" style="border-color: rgba(239, 68, 68, 0.3); background: linear-gradient(145deg, rgba(239, 68, 68, 0.15) 0%, rgba(255,255,255,0.03) 100%);">
+                        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.2);">🛑</div>
+                        <div class="stat-details">
+                            <span class="stat-label">High Warnings</span>
+                            <span class="stat-value" id="stat-high-warnings">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Professional Terminal -->
+        <div class="glass-panel terminal-wrapper">
+            <div class="terminal-header">
+                <div class="mac-buttons">
+                    <span class="mac-btn close"></span>
+                    <span class="mac-btn minimize"></span>
+                    <span class="mac-btn expand"></span>
+                </div>
+                <div class="terminal-title">~/my-whatsapp-bot - node index.js</div>
+            </div>
+            <div id="xterm-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
