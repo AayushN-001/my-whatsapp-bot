@@ -1,6 +1,12 @@
-# 🛡️ WhatsApp AI Cybersecurity & Anti-Phishing Bot
+# 🛡️ AI-Powered Phishing Detection Bot for WhatsApp Groups
 
 An intelligent, high-performance WhatsApp security bot built with **Node.js** (`whatsapp-web.js`), **ONNX Machine Learning**, **Ollama Qwen AI**, and a real-time **Web Dashboard** via Express & Socket.IO.
+
+- Built a real-time phishing URL detection system integrated with WhatsApp using whatsapp-web.js
+- Trained a custom Logistic Regression ML model on 48 URL-based features extracted from Phishing_Legitimate dataset using scikit-learn
+- Exported trained model to ONNX format for fast, lightweight inference in Node.js runtime
+- Implemented whitelist-based domain filtering to reduce false positives
+- System automatically scans every link shared in WhatsApp groups and flags phishing URLs in real-time
 
 ---
 
@@ -70,7 +76,7 @@ An intelligent, high-performance WhatsApp security bot built with **Node.js** (`
 ### 2. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/my-whatsapp-bot.git
+git clone https://github.com/AayushN-001/my-whatsapp-bot.git
 cd my-whatsapp-bot
 
 # Install Node.js dependencies
